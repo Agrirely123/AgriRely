@@ -1,12 +1,36 @@
 import Image from "next/image";
+import Link from "next/link";
 import ReadMoreText from "@/components/ui/ReadMoreText";
 import { homeContent } from "@/data/homeContent";
 
+const delays = ["delay-1", "delay-2", "delay-3"];
+
 export default function PhilosophySection({ data }) {
   const content = data ?? homeContent;
-  const { heading, title, description, description2, image } = content.philosophy;
+  const { heading, description, description2, image, pillars } =
+    content.philosophy;
   const promise = content.ourPromise;
   const imageSrc = image || "/images/home/philosophy.jpg";
+  const pillarItems =
+    pillars?.length > 0
+      ? pillars
+      : [
+          {
+            title: "Quality",
+            description:
+              "Quality standards guide sourcing, processing, storage, and distribution — ensuring consistency, safety, and reliability.",
+          },
+          {
+            title: "Trust",
+            description:
+              "Transparent pricing, ethical trading, and timely execution build lasting partnerships with farmers, buyers, and partners.",
+          },
+          {
+            title: "Impact",
+            description:
+              "We empower farmers and integrate them into modern supply chains for inclusive, sustainable growth.",
+          },
+        ];
 
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(120deg,#14233a_0%,#1a3f73_38%,#4f86c6_72%,#7fc350_100%)] text-white">
@@ -29,11 +53,41 @@ export default function PhilosophySection({ data }) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-soft sm:text-xs">
               {heading}
             </p>
-            <h2 className="mt-2 font-display text-[1.65rem] leading-[0.95] tracking-tight sm:mt-2.5 sm:text-4xl lg:text-[2.75rem]">
-              {title}
-            </h2>
+
+            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-3.5">
+              {pillarItems.map((pillar, index) => (
+                <Link
+                  key={pillar.title}
+                  href="/about-us#quality-trust-impact"
+                  aria-label={`${pillar.title} — read more on About Us`}
+                  className={`group relative block overflow-hidden rounded-xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-accent-soft/50 hover:bg-white/[0.11] hover:shadow-[0_14px_32px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft/70 sm:rounded-2xl sm:p-5 ${
+                    delays[index] || ""
+                  }`}
+                >
+                  <div
+                    className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-accent-soft via-accent to-transparent opacity-80"
+                    aria-hidden
+                  />
+                  <div className="relative flex items-start justify-between gap-2">
+                    <h3 className="font-display text-xl leading-none tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-[1.35rem]">
+                      {pillar.title}
+                    </h3>
+                    <span
+                      className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-sm text-white/40 transition-all duration-500 group-hover:translate-x-1 group-hover:border-accent-soft/60 group-hover:bg-accent-soft/15 group-hover:text-accent-soft group-hover:shadow-[0_0_0_4px_rgba(224,230,102,0.12)]"
+                      aria-hidden
+                    >
+                      →
+                    </span>
+                  </div>
+                  <p className="relative mt-2.5 line-clamp-2 text-[12px] leading-relaxed text-white/70 transition duration-500 group-hover:text-white/90 sm:text-[13px]">
+                    {pillar.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+
             <div
-              className="animate-draw-line mt-3 h-[3px] w-14 bg-gradient-to-r from-accent-soft via-accent to-transparent sm:mt-3.5 sm:w-16"
+              className="animate-draw-line mt-4 h-[3px] w-14 bg-gradient-to-r from-accent-soft via-accent to-transparent sm:mt-5 sm:w-16"
               aria-hidden
             />
             <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-white/80 sm:mt-4 sm:text-base">
@@ -50,7 +104,7 @@ export default function PhilosophySection({ data }) {
           <div className="animate-fade-up delay-1 relative aspect-[16/9] w-full overflow-hidden">
             <Image
               src={imageSrc}
-              alt="Freshly harvested produce capturing Source Fresh, Deliver Fresh"
+              alt="Freshly harvested produce capturing Quality, Trust, Impact"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover object-center"

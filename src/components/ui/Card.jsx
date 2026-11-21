@@ -1,19 +1,16 @@
 import Link from "next/link";
 
-export default function Card({ title, description, href, index }) {
+export default function Card({ title, description, href }) {
   const content = (
     <>
-      <div className="mb-6 flex items-center justify-between">
-        <span className="font-display text-4xl text-brand/20">
-          {String(index).padStart(2, "0")}
-        </span>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <h3 className="font-display text-2xl text-brand-deep">{title}</h3>
         {href ? (
-          <span className="text-sm font-semibold text-brand transition group-hover:translate-x-1">
+          <span className="mt-1 shrink-0 text-sm font-semibold text-brand transition group-hover:translate-x-1">
             Explore →
           </span>
         ) : null}
       </div>
-      <h3 className="font-display text-2xl text-brand-deep">{title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
         {description}
       </p>

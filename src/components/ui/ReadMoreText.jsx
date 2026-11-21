@@ -16,14 +16,17 @@ export default function ReadMoreText({
   tone = "brand",
 }) {
   const [expanded, setExpanded] = useState(false);
-  const words = text.trim().split(/\s+/);
+  const content = typeof text === "string" ? text.trim() : "";
+  if (!content) return null;
+
+  const words = content.split(/\s+/);
   const needsTruncate = words.length > wordLimit;
   const preview = `${words.slice(0, wordLimit).join(" ")}…`;
 
   return (
     <>
       <p className={`sm:hidden ${className}`}>
-        {expanded || !needsTruncate ? text : preview}
+        {expanded || !needsTruncate ? content : preview}
         {needsTruncate ? (
           <>
             {" "}
@@ -37,7 +40,7 @@ export default function ReadMoreText({
           </>
         ) : null}
       </p>
-      <p className={`hidden sm:block ${className}`}>{text}</p>
+      <p className={`hidden sm:block ${className}`}>{content}</p>
     </>
   );
 }

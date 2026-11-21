@@ -79,7 +79,7 @@ export default function WhatWeDoSection({ data }) {
                 key={item.title}
                 className={`animate-fade-up ${delays[index % delays.length] || ""}`}
               >
-                <CapabilityCard item={item} index={index} />
+                <CapabilityCard item={item} />
               </div>
             ))}
           </div>

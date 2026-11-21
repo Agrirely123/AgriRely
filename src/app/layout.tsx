@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
 import { getActiveFaviconUrl } from "@/lib/getPageContent";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/constants";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -28,10 +29,18 @@ function faviconType(url: string) {
 export async function generateMetadata(): Promise<Metadata> {
   const faviconUrl = await getActiveFaviconUrl();
 
+  const title = `${SITE_NAME} | ${SITE_TAGLINE}`;
+
   return {
-    title: "AgriRely | Source Fresh – Deliver Fresh",
+    title,
     description:
       "AgriRely connects crop producers and consumers worldwide through origination, trading, processing, distribution, farmer services, and risk management.",
+    openGraph: {
+      title,
+      url: SITE_URL,
+      siteName: SITE_NAME,
+      type: "website",
+    },
     icons: faviconUrl
       ? {
           icon: [{ url: faviconUrl, type: faviconType(faviconUrl) }],

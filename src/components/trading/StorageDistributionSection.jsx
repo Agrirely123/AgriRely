@@ -76,14 +76,9 @@ export default function StorageDistributionSection({ data }) {
                   aria-hidden
                 />
 
-                <div className="relative flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl tracking-tight text-brand-deep sm:text-2xl">
-                    {block.title}
-                  </h3>
-                  <span className="font-display text-2xl leading-none text-brand/15 transition group-hover:text-accent/45">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <h3 className="relative font-display text-xl tracking-tight text-brand-deep sm:text-2xl">
+                  {block.title}
+                </h3>
                 <div
                   className="relative mt-2.5 h-px w-8 origin-left bg-brand/20 transition-all duration-500 group-hover:w-14 group-hover:bg-accent"
                   aria-hidden

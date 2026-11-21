@@ -84,10 +84,7 @@ export default function ProcessingPackagingSection({ data }) {
                     className="absolute inset-y-0 left-0 w-0 bg-gradient-to-b from-accent-soft via-accent to-transparent transition-all duration-500 group-hover:w-[3px]"
                     aria-hidden
                   />
-                  <p className="relative font-display text-3xl leading-none tracking-tight text-white/15 transition duration-500 group-hover:text-accent-soft">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="relative mt-3.5 font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
+                  <h3 className="relative font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
                     {item.title}
                   </h3>
                   <div

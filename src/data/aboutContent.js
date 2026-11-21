@@ -4,14 +4,14 @@ export const aboutContent = {
   hero: {
     heading: "About Us",
     description:
-      "AgriRely is a horticulture and agro-commodity market linkage company with offices in Delhi, Pune and Mumbai.",
+      "Empowering global trade, AgriRely is a Women-Owned enterprise specializing in diversified physical commodities trading and supply. We provide agricultural commodities that sustain the global agro-industry—empowering businesses, supporting communities, and improving lives.",
   },
 
-  offices: ["Delhi", "Pune", "Mumbai"],
+  offices: ["National and Global Presence"],
 
   intro: {
     description:
-      "We connect crop producers and consumers worldwide through our integrated capabilities in origination, trading, processing, and distribution, while also offering farmer services and risk management solutions.",
+      "AgriRely is a globally diversified physical commodities trading and supply company. We provide agricultural commodities that sustain the global agro-industry—empowering businesses, supporting communities, and improving lives.",
     description2:
       "Operating through a globally integrated platform, we source, store, trade, process, and distribute a diverse range of crops. Our operations span continents, ensuring that agricultural commodities move seamlessly from regions of surplus to markets of demand.",
     image: "https://ik.imagekit.io/sj0lcvhqw7/agrirely/images/about-connect.jpg",
@@ -20,7 +20,7 @@ export const aboutContent = {
   whatWeDo: {
     heading: "What We Do",
     description:
-      "AgriRely is a globally diversified physical commodities trading and supply company. We provide agricultural commodities that sustain the global agro-industry—empowering businesses, supporting communities, and improving lives.",
+      "We connect crop producers and consumers worldwide through our integrated capabilities in origination, trading, processing, and distribution, while also offering farmer services and risk management solutions.",
     description2:
       "By efficiently sourcing, processing, and distributing agro and finished products from areas of abundance to regions of high demand, we ensure a consistent, reliable, and cost-efficient supply chain.",
     description3:
@@ -85,16 +85,28 @@ export const aboutContent = {
   },
 
   philosophy: {
-    heading: "Our Philosophy",
-    title: "Source Fresh – Deliver Fresh",
+    heading: "Our 3 Corner Stones",
+    title: "Quality | Trust | Impact",
     description:
-      "At AgriRely, we believe in our core philosophy — \"Source Fresh – Deliver Fresh.\" Whether in global trade or domestic operations, freshness, quality, and integrity guide every aspect of what we do.",
+      "AgriRely, a globally diversified physical agriculture commodities trading and supply company, is built on three core cornerstones—Quality, Trust, and Impact. These principles define our operating philosophy, guide decision-making, and shape long-term value creation across the agricultural ecosystem.",
     description2:
-      "Domestically, we have built a strong pan-India network backed by efficient logistics infrastructure. Over the years, we have partnered closely with farmers, empowering them through programs focused on risk management, soil health, and access to new and emerging supply chains.",
+      "By aligning commercial success with positive social outcomes, AgriRely ensures that growth benefits all participants in the agricultural ecosystem.",
     pillars: [
-      { title: "Freshness", description: "Quality preserved from farm to market." },
-      { title: "Integrity", description: "Transparent, trusted trade at every step." },
-      { title: "Partnership", description: "Farmers and buyers growing together." },
+      {
+        title: "Quality",
+        description:
+          "Quality is fundamental to AgriRely’s operations across sourcing, processing, storage, and distribution. The company adheres to clearly defined quality standards aligned with domestic and international benchmarks, ensuring consistency, safety, and reliability of agricultural commodities. Robust grading, inspection, testing, and certification processes are embedded at every stage of the supply chain. By leveraging modern processing technologies, cold-chain infrastructure, and quality assurance systems, AgriRely minimizes post-harvest losses and delivers products that meet the exact specifications of global buyers. This uncompromising focus on quality strengthens market acceptance and enhances the competitiveness of producers in both domestic and international markets.",
+      },
+      {
+        title: "Trust",
+        description:
+          "Trust is the foundation of AgriRely’s relationships with farmers, partners, buyers, and financial institutions. The company operates with transparency, ethical trading practices, and strong governance standards, ensuring clarity in pricing, contracts, and transactions. Through assured offtake mechanisms, timely payments, and reliable execution, AgriRely builds long-term, mutually beneficial partnerships. End-to-end traceability, compliance with regulatory and food safety norms, and disciplined risk management further reinforce confidence among stakeholders. By consistently honoring commitments, AgriRely positions itself as a dependable and credible partner across the global agri-commodities value chain.",
+      },
+      {
+        title: "Social Impact",
+        description:
+          "Social impact is integral to AgriRely’s growth strategy. The company is committed to creating inclusive and sustainable value by empowering farmers—particularly small and marginal producers—and integrating them into modern, organized supply chains. Through initiatives such as contract farming, access to markets, agronomy advisory, mechanization, and Agritech adoption, AgriRely improves farm productivity, income stability, and resilience. Its focus on reducing post-harvest losses, promoting sustainable farming practices, and supporting ESG-aligned initiatives contributes to long-term food security and environmental stewardship. By aligning commercial success with positive social outcomes, AgriRely ensures that growth benefits all participants in the agricultural ecosystem.",
+      },
     ],
   },
 

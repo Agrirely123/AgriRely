@@ -48,19 +48,16 @@ export default function ServicesOverviewSection({ data }) {
                 } ${delays[index] || ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-display text-2xl leading-none tracking-tight text-brand/25 transition group-hover:text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <h3 className="font-display text-base leading-snug tracking-tight text-brand-deep">
+                    {service.title}
+                  </h3>
                   <span
                     aria-hidden
-                    className="text-base font-light text-brand transition group-hover:translate-x-0.5 group-hover:text-accent"
+                    className="shrink-0 text-base font-light text-brand transition group-hover:translate-x-0.5 group-hover:text-accent"
                   >
                     →
                   </span>
                 </div>
-                <h3 className="mt-2.5 font-display text-base leading-snug tracking-tight text-brand-deep">
-                  {service.title}
-                </h3>
                 <div className="mt-2 grow">
                   <ReadMoreText
                     text={service.description}
@@ -78,14 +75,10 @@ export default function ServicesOverviewSection({ data }) {
               <Link
                 key={service.title}
                 href={service.link}
-                className={`animate-fade-up group grid grid-cols-[4.5rem_minmax(0,0.9fr)_minmax(0,1.1fr)_2rem] items-center gap-6 border-b border-line py-8 transition duration-300 hover:bg-surface-soft/70 ${
+                className={`animate-fade-up group grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_2rem] items-center gap-6 border-b border-line py-8 transition duration-300 hover:bg-surface-soft/70 ${
                   delays[index] || ""
                 }`}
               >
-                <span className="font-display text-4xl leading-none tracking-tight text-brand/25 transition duration-300 group-hover:text-accent">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
                 <h3 className="font-display text-[1.65rem] tracking-tight text-brand-deep transition duration-300 group-hover:text-brand">
                   {service.title}
                 </h3>

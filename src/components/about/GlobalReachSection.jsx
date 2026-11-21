@@ -66,14 +66,9 @@ export default function GlobalReachSection({ data }) {
                     aria-hidden
                   />
 
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <h3 className="min-w-0 font-display text-[15px] tracking-tight text-brand-deep sm:text-xl">
-                      {item.title}
-                    </h3>
-                    <span className="shrink-0 font-display text-lg leading-none text-brand/20 transition group-hover:text-accent/50 sm:text-2xl">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                  <h3 className="font-display text-[15px] tracking-tight text-brand-deep sm:text-xl">
+                    {item.title}
+                  </h3>
                   <p className="mt-2 text-[12px] leading-relaxed text-muted sm:text-sm">
                     {item.description}
                   </p>

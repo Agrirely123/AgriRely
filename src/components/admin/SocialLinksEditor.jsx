@@ -8,8 +8,7 @@ import {
 import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
 
 function placeholderFor(id) {
-  return SOCIAL_PLATFORMS.find((platform) => platform.id === id)?.placeholder ??
-    "https://";
+  return SOCIAL_PLATFORMS.find((platform) => platform.id === id)?.url ?? "https://";
 }
 
 export default function SocialLinksEditor({ initialLinks }) {
@@ -69,8 +68,8 @@ export default function SocialLinksEditor({ initialLinks }) {
         <div>
           <p className="text-base font-semibold text-brand-deep">Profile URLs</p>
           <p className="text-sm text-muted">
-            Icons already show on the site. Paste a URL to make that icon
-            clickable.
+            Only these four profiles appear on the site. A filled URL makes
+            that icon open the page.
           </p>
         </div>
         <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-brand-deep">
@@ -87,14 +86,8 @@ export default function SocialLinksEditor({ initialLinks }) {
               className="flex flex-col gap-3 rounded-xl border border-line bg-surface-soft/50 p-4 sm:flex-row sm:items-center"
             >
               <div className="flex items-center gap-3 sm:w-44 sm:shrink-0">
-                <span
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border ${
-                    live
-                      ? "border-brand/30 bg-brand text-white"
-                      : "border-line bg-surface text-brand-deep"
-                  }`}
-                >
-                  <SocialPlatformIcon id={link.id} />
+                <span className="inline-flex h-10 w-10 items-center justify-center">
+                  <SocialPlatformIcon id={link.id} size={40} />
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-brand-deep">

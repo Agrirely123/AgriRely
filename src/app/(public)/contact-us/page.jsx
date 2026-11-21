@@ -1,18 +1,15 @@
 import ReachUsSection from "@/components/contact/ReachUsSection";
 import ContactTabs from "@/components/contact/ContactTabs";
-import { getPageContent, getSocialLinks } from "@/lib/getPageContent";
+import { getPageContent } from "@/lib/getPageContent";
 
 export const dynamic = "force-dynamic";
 
 export default async function ContactUsPage() {
-  const [content, socialLinks] = await Promise.all([
-    getPageContent("contact-us"),
-    getSocialLinks(),
-  ]);
+  const content = await getPageContent("contact-us");
 
   return (
     <>
-      <ReachUsSection data={content} socialLinks={socialLinks} />
+      <ReachUsSection data={content} />
       <ContactTabs data={content.otherWaysToConnect} />
     </>
   );

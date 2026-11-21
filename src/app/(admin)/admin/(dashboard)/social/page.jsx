@@ -42,8 +42,8 @@ export default async function AdminSocialPage() {
             Social Media
           </h1>
           <p className="mt-1 max-w-xl text-base text-muted">
-            Icons are already on the footer and contact page. Add a URL when
-            you have it to make that icon open the profile.
+            Footer and contact page show only Instagram, X, LinkedIn, and
+            Facebook. Each icon opens the profile URL saved here.
           </p>
         </div>
 

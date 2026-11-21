@@ -1,7 +1,6 @@
 import Button from "@/components/ui/Button";
 import ReadMoreText from "@/components/ui/ReadMoreText";
 import { aboutContent } from "@/data/aboutContent";
-import { SITE_EMAIL } from "@/lib/constants";
 
 const promisePoints = ["Trusted", "Transparent", "Sustainable"];
 
@@ -95,16 +94,6 @@ export default function OurPromiseSection({ data }) {
                   >
                     Contact Us
                   </Button>
-                  <a
-                    href={`mailto:${SITE_EMAIL}`}
-                    className="mt-3 flex items-center justify-center gap-2 text-[13px] font-medium text-brand transition hover:text-brand-deep sm:mt-3.5 sm:text-sm"
-                  >
-                    <span
-                      className="h-px w-5 bg-brand/30 transition group-hover:w-7 group-hover:bg-brand sm:group-hover:bg-accent"
-                      aria-hidden
-                    />
-                    {SITE_EMAIL}
-                  </a>
                 </div>
               </div>
             </div>

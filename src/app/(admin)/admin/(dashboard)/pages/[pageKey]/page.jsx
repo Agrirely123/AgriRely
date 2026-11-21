@@ -194,10 +194,6 @@ export default async function AdminPageSectionsPage({ params }) {
                   href={`/admin/pages/${pageKey}/${sectionKey}`}
                   className="group flex w-full items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition hover:border-brand/30 hover:bg-surface-soft/60 hover:shadow-[0_12px_28px_rgba(26,63,115,0.06)]"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-sm font-semibold tabular-nums text-brand-deep transition group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-brand-mid group-hover:text-white">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <div className="min-w-0 flex-1">
                     <h2 className="text-lg font-semibold tracking-tight text-brand-deep">
                       {humanizeKey(sectionKey)}

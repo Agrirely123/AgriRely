@@ -3,7 +3,7 @@
 export const homeContent = {
     hero: {
       title: "AgriRely",
-      tagline: "Source Fresh – Deliver Fresh",
+      tagline: "Quality | Trust | Impact",
       description:
         "Connecting producers and markets worldwide through origination, trading, processing, and distribution — built for freshness at every step.",
       image: "https://ik.imagekit.io/sj0lcvhqw7/agrirely/images/home/hero.jpg",
@@ -12,8 +12,10 @@ export const homeContent = {
     whoWeAre: {
       heading: "Who We Are",
       description:
-        "AgriRely is a horticulture and agro-commodity market linkage company with offices in Delhi NCR, Pune, and Mumbai. We connect crop producers and consumers worldwide through our integrated capabilities in origination, trading, processing, and distribution, while also offering farmer services and risk management solutions.",
+        "Empowering global trade, AgriRely is a Women-Owned enterprise specializing in diversified physical commodities trading and supply. We provide agricultural commodities that sustain the global agro-industry—empowering businesses, supporting communities, and improving lives.",
       description2:
+        "AgriRely is a horticulture and agro-commodity market linkage company. We connect crop producers and consumers worldwide through our integrated capabilities in origination, trading, processing, and distribution, while also offering farmer services and risk management solutions.",
+      description3:
         "Operating through a globally integrated platform, we source, store, trade, process, and distribute a diverse range of crops. Our operations span continents, ensuring that agricultural commodities move seamlessly from regions of surplus to markets of demand.",
       image: "https://ik.imagekit.io/sj0lcvhqw7/agrirely/images/home/who-we-are.jpg",
     },
@@ -105,12 +107,29 @@ export const homeContent = {
   
     philosophy: {
       heading: "Our Philosophy",
-      title: "Source Fresh – Deliver Fresh",
+      title: "Quality | Trust | Impact",
       description:
         "Whether in global trade or domestic operations, freshness, quality, and integrity guide every aspect of what we do.",
       description2:
         "Domestically, we have built a strong pan-India network backed by efficient logistics infrastructure, partnering closely with farmers on risk management, soil health, and access to new and emerging supply chains.",
       image: "https://ik.imagekit.io/sj0lcvhqw7/agrirely/images/home/philosophy.jpg",
+      pillars: [
+        {
+          title: "Quality",
+          description:
+            "Quality standards guide sourcing, processing, storage, and distribution — ensuring consistency, safety, and reliability.",
+        },
+        {
+          title: "Trust",
+          description:
+            "Transparent pricing, ethical trading, and timely execution build lasting partnerships with farmers, buyers, and partners.",
+        },
+        {
+          title: "Impact",
+          description:
+            "We empower farmers and integrate them into modern supply chains for inclusive, sustainable growth.",
+        },
+      ],
     },
   
     ourPromise: {
@@ -127,6 +146,5 @@ export const homeContent = {
         "We are here to assist you with any questions about our products and services, provide support, or share more about how we are making a meaningful difference. We would be delighted to hear from you.",
       buttonText: "Contact Us",
       buttonLink: "/contact-us",
-      email: "info@agrirely.com",
     },
   };

@@ -155,9 +155,6 @@ export default async function AdminPagesListPage() {
                   >
                     {meta.label}
                   </span>
-                  <span className="text-sm tabular-nums text-brand/30 transition group-hover:text-brand">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <h2 className="mt-3 font-display text-xl font-semibold tracking-tight text-brand-deep">

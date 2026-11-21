@@ -1,33 +1,23 @@
 export const SOCIAL_PLATFORMS = [
   {
-    id: "linkedin",
-    label: "LinkedIn",
-    placeholder: "https://www.linkedin.com/company/agrirely",
-  },
-  {
     id: "instagram",
     label: "Instagram",
-    placeholder: "https://www.instagram.com/agrirely",
+    url: "https://www.instagram.com/AgriRely",
+  },
+  {
+    id: "x",
+    label: "X",
+    url: "https://x.com/AgriRely",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://in.linkedin.com/company/AgriRely",
   },
   {
     id: "facebook",
     label: "Facebook",
-    placeholder: "https://www.facebook.com/agrirely",
-  },
-  {
-    id: "x",
-    label: "X (Twitter)",
-    placeholder: "https://x.com/agrirely",
-  },
-  {
-    id: "youtube",
-    label: "YouTube",
-    placeholder: "https://www.youtube.com/@agrirely",
-  },
-  {
-    id: "whatsapp",
-    label: "WhatsApp",
-    placeholder: "https://wa.me/91XXXXXXXXXX",
+    url: "https://www.facebook.com/AgriRely",
   },
 ];
 
@@ -36,7 +26,7 @@ export const socialContent = {
   links: SOCIAL_PLATFORMS.map((platform) => ({
     id: platform.id,
     label: platform.label,
-    url: "",
+    url: platform.url,
   })),
 };
 
@@ -48,27 +38,15 @@ export function normalizeSocialLinks(links) {
       .map((item) => [String(item.id), item])
   );
 
-  const merged = SOCIAL_PLATFORMS.map((platform) => {
+  return SOCIAL_PLATFORMS.map((platform) => {
     const saved = byId.get(platform.id);
+    const savedUrl = sanitizeSocialUrl(saved?.url, platform.id);
     return {
       id: platform.id,
       label: saved?.label || platform.label,
-      url: sanitizeSocialUrl(saved?.url, platform.id),
+      url: savedUrl || platform.url,
     };
   });
-
-  for (const item of incoming) {
-    if (!item?.id) continue;
-    const id = String(item.id);
-    if (SOCIAL_PLATFORMS.some((platform) => platform.id === id)) continue;
-    merged.push({
-      id,
-      label: String(item.label || id),
-      url: sanitizeSocialUrl(item.url, id),
-    });
-  }
-
-  return merged;
 }
 
 export function sanitizeSocialUrl(value, id) {

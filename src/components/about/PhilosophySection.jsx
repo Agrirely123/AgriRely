@@ -8,7 +8,10 @@ export default function PhilosophySection({ data }) {
     data ?? aboutContent.philosophy;
 
   return (
-    <section className="relative overflow-hidden bg-brand-deep text-white sm:bg-[linear-gradient(120deg,#14233a_0%,#1a3f73_38%,#4f86c6_72%,#7fc350_100%)]">
+    <section
+      id="quality-trust-impact"
+      className="relative scroll-mt-24 overflow-hidden bg-brand-deep text-white sm:scroll-mt-28 sm:bg-[linear-gradient(120deg,#14233a_0%,#1a3f73_38%,#4f86c6_72%,#7fc350_100%)]"
+    >
       <div
         className="pointer-events-none absolute -right-20 top-0 hidden h-56 w-56 rounded-full bg-accent-soft/20 blur-3xl sm:block"
         aria-hidden
@@ -72,27 +75,26 @@ export default function PhilosophySection({ data }) {
                 />
 
                 <div className="relative flex items-start justify-between gap-2 sm:gap-3">
-                  <p className="font-display text-2xl leading-none tracking-tight text-white/15 transition duration-500 group-hover:text-sky sm:text-4xl sm:group-hover:text-accent-soft">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
+                  <h3 className="font-display text-base tracking-tight transition duration-500 group-hover:text-sky sm:text-2xl sm:group-hover:text-accent-soft">
+                    {pillar.title}
+                  </h3>
                   <span
-                    className="mt-1 text-sm text-white/25 transition duration-500 group-hover:translate-x-0.5 group-hover:text-sky sm:group-hover:text-accent-soft"
+                    className="mt-1 shrink-0 text-sm text-white/25 transition duration-500 group-hover:translate-x-0.5 group-hover:text-sky sm:group-hover:text-accent-soft"
                     aria-hidden
                   >
                     →
                   </span>
                 </div>
-
-                <h3 className="relative mt-3 font-display text-base tracking-tight transition duration-500 group-hover:text-sky sm:mt-4 sm:text-2xl sm:group-hover:text-accent-soft">
-                  {pillar.title}
-                </h3>
                 <div
                   className="relative mt-2 h-px w-8 origin-left bg-white/25 transition-all duration-500 group-hover:w-14 group-hover:bg-sky sm:mt-2.5 sm:group-hover:bg-accent-soft"
                   aria-hidden
                 />
-                <p className="relative mt-2.5 text-[12px] leading-relaxed text-white/65 transition duration-500 group-hover:text-white/90 sm:mt-3 sm:text-sm">
-                  {pillar.description}
-                </p>
+                <ReadMoreText
+                  text={pillar.description}
+                  wordLimit={18}
+                  tone="light"
+                  className="relative mt-2.5 text-[12px] leading-relaxed text-white/65 transition duration-500 group-hover:text-white/90 sm:mt-3 sm:text-sm"
+                />
               </article>
             ))}
           </div>

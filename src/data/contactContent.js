@@ -14,7 +14,6 @@ export const contactContent = {
       global: "US, UAE, Mauritius, Singapore, Hong Kong",
       india: "Delhi NCR, Mumbai",
       corporateHQ: "Pune, India",
-      email: "info@agrirely.com",
       image: "https://ik.imagekit.io/sj0lcvhqw7/agrirely/images/contact/reach-us.jpg",
     },
   

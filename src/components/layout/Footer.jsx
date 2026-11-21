@@ -40,19 +40,6 @@ export default function Footer({ socialLinks = [] }) {
               Bridging producers and markets through integrated trading,
               technology, and advisory.
             </p>
-            {hasSocial ? (
-              <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">
-                  Follow us
-                </p>
-                <SocialIcons
-                  links={socialLinks}
-                  variant="dark"
-                  size="md"
-                  className="mt-3"
-                />
-              </div>
-            ) : null}
           </div>
 
           <div className="min-w-0">
@@ -79,21 +66,13 @@ export default function Footer({ socialLinks = [] }) {
               Reach Us
             </p>
             <a
-              href={`mailto:${SITE_EMAIL}`}
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_EMAIL)}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-4 inline-block break-all text-sm font-medium text-white transition hover:text-accent-soft"
             >
               {SITE_EMAIL}
             </a>
-            <Link
-              href="/contact-us"
-              className="mt-2 inline-flex min-h-9 items-center text-sm text-white/70 transition hover:text-white sm:min-h-0"
-            >
-              Contact Us →
-            </Link>
-            <div className="mt-4 space-y-1.5 text-sm text-white/55 sm:mt-5">
-              <p>HQ: Pune, India</p>
-              <p>Presence: Delhi NCR, Mumbai</p>
-            </div>
           </div>
         </div>
 
@@ -105,7 +84,7 @@ export default function Footer({ socialLinks = [] }) {
             <SocialIcons
               links={socialLinks}
               variant="dark"
-              size="sm"
+              size="md"
               className="sm:justify-end"
             />
           ) : (

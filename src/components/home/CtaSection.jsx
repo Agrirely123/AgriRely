@@ -2,7 +2,7 @@ import Button from "@/components/ui/Button";
 import { homeContent } from "@/data/homeContent";
 
 export default function CtaSection({ data }) {
-  const { heading, description, buttonText, buttonLink, email } =
+  const { heading, description, buttonText, buttonLink } =
     data ?? homeContent.cta;
 
   return (
@@ -31,20 +31,13 @@ export default function CtaSection({ data }) {
             </p>
           </div>
 
-          <div className="animate-fade-up delay-1 flex w-full shrink-0 flex-col items-stretch gap-3 sm:w-auto sm:items-start md:items-end md:pb-1">
+          <div className="animate-fade-up delay-1 flex w-full shrink-0 flex-col items-stretch sm:w-auto sm:items-start md:items-end md:pb-1">
             <Button
               href={buttonLink}
               className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft sm:w-auto"
             >
               {buttonText}
             </Button>
-            <a
-              href={`mailto:${email}`}
-              className="group inline-flex max-w-full items-center gap-2 break-all text-sm font-medium text-brand transition hover:text-brand-deep"
-            >
-              <span className="hidden h-px w-5 shrink-0 bg-brand/40 transition group-hover:w-8 group-hover:bg-accent sm:block" />
-              {email}
-            </a>
           </div>
         </div>
       </div>

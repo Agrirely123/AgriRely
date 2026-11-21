@@ -90,20 +90,16 @@ export default function FarmersAdvisorySection({ data }) {
                   />
 
                   <div className="relative flex items-start justify-between gap-3">
-                    <p className="font-display text-3xl leading-none tracking-tight text-white/12 transition duration-500 group-hover:text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
+                    <h3 className="font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
+                      {item.title}
+                    </h3>
                     <span
-                      className="mt-1 text-sm text-white/20 transition duration-500 group-hover:translate-x-0.5 group-hover:text-accent-soft"
+                      className="mt-1 shrink-0 text-sm text-white/20 transition duration-500 group-hover:translate-x-0.5 group-hover:text-accent-soft"
                       aria-hidden
                     >
                       →
                     </span>
                   </div>
-
-                  <h3 className="relative mt-3.5 font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
-                    {item.title}
-                  </h3>
                   <div
                     className="relative mt-2.5 h-px w-8 origin-left bg-white/25 transition-all duration-500 group-hover:w-14 group-hover:bg-accent"
                     aria-hidden

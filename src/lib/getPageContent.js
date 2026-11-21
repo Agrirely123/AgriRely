@@ -1,7 +1,7 @@
 import { getPageByKey } from "@/services/pageContent.service";
 import { getStaticPageSections } from "@/data/allPages";
 import {
-  normalizeSocialLinks,
+  getVisibleSocialLinks,
   socialContent,
 } from "@/data/socialContent";
 import {
@@ -32,10 +32,10 @@ export async function getPageContent(pageKey) {
 export async function getSocialLinks() {
   try {
     const sections = await getPageContent("social");
-    return normalizeSocialLinks(sections?.links);
+    return getVisibleSocialLinks(sections?.links);
   } catch (error) {
     console.error("[getSocialLinks]", error.message);
-    return normalizeSocialLinks(socialContent.links);
+    return getVisibleSocialLinks(socialContent.links);
   }
 }
 

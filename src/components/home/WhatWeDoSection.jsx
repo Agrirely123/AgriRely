@@ -110,10 +110,7 @@ export default function WhatWeDoSection({ data }) {
                   index === 2 ? "col-span-2 md:col-span-1" : ""
                 } ${delays[index] || ""}`}
               >
-                <p className="font-display text-3xl leading-none tracking-tight text-white/12 transition duration-500 group-hover:text-accent/35 sm:text-5xl">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2.5 font-display text-lg tracking-tight sm:mt-3 sm:text-2xl">
+                <h3 className="font-display text-lg tracking-tight sm:text-2xl">
                   {item.title}
                 </h3>
                 <div

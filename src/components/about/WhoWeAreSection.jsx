@@ -1,11 +1,10 @@
 import Image from "next/image";
-import BrandName from "@/components/ui/BrandName";
 import ReadMoreText from "@/components/ui/ReadMoreText";
 import { aboutContent } from "@/data/aboutContent";
 import { ABOUT_IMAGE } from "@/lib/constants";
 
 export default function WhoWeAreSection({ data }) {
-  const { hero, offices, intro } = data ?? aboutContent;
+  const { hero, intro } = data ?? aboutContent;
   const imageSrc = intro?.image || ABOUT_IMAGE;
 
   return (
@@ -23,10 +22,7 @@ export default function WhoWeAreSection({ data }) {
       <div className="relative px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
         <div className="mx-auto w-full max-w-7xl">
           <div className="animate-fade-up max-w-4xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent">
-              <BrandName />
-            </p>
-            <h1 className="mt-2 font-display text-[clamp(2rem,6.5vw,3.5rem)] leading-[0.92] tracking-tight text-brand-deep">
+            <h1 className="font-display text-[clamp(2rem,6.5vw,3.5rem)] leading-[0.92] tracking-tight text-brand-deep">
               {hero.heading}
             </h1>
             <div
@@ -34,33 +30,15 @@ export default function WhoWeAreSection({ data }) {
               aria-hidden
             />
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:mt-3.5 sm:text-base">
-              {hero.description}
+              {hero.description.split("Women-Owned").map((part, index, parts) => (
+                <span key={index}>
+                  {part}
+                  {index < parts.length - 1 && (
+                    <span className="font-semibold text-foreground">Women-Owned</span>
+                  )}
+                </span>
+              ))}
             </p>
-
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-5">
-              <p className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
-                Offices
-              </p>
-              <div
-                className="hidden h-px w-8 bg-gradient-to-r from-accent to-transparent sm:block"
-                aria-hidden
-              />
-              <ul className="flex flex-wrap items-center gap-x-0 gap-y-2">
-                {offices.map((office, index) => (
-                  <li key={office} className="flex items-center">
-                    {index > 0 ? (
-                      <span
-                        className="mx-3 h-1 w-1 rounded-full bg-accent sm:mx-4"
-                        aria-hidden
-                      />
-                    ) : null}
-                    <span className="font-display text-lg tracking-tight text-brand-deep sm:text-xl">
-                      {office}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="mt-5 grid items-center gap-5 sm:mt-6 sm:gap-6 lg:mt-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">

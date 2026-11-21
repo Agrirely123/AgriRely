@@ -113,15 +113,6 @@ export default function TradingPlatformSection({ data }) {
                       }`}
                     >
                       <span
-                        className={`font-display text-xs leading-none transition duration-300 sm:text-sm ${
-                          isActive
-                            ? "text-accent"
-                            : "text-brand/25 group-hover:text-brand/40"
-                        }`}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span
                         className={`max-w-[9.5rem] text-[12px] font-semibold leading-snug tracking-tight transition duration-300 sm:max-w-none sm:text-[15px] ${
                           isActive
                             ? "text-brand-deep"
@@ -146,14 +137,9 @@ export default function TradingPlatformSection({ data }) {
                   aria-hidden
                 />
 
-                <div className="flex items-start justify-between gap-3 sm:gap-4">
-                  <h3 className="min-w-0 font-display text-lg tracking-tight text-brand-deep sm:text-2xl lg:text-[1.75rem]">
-                    {active.title}
-                  </h3>
-                  <span className="shrink-0 font-display text-2xl leading-none text-brand/10 sm:text-4xl">
-                    {String(activeIndex + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <h3 className="font-display text-lg tracking-tight text-brand-deep sm:text-2xl lg:text-[1.75rem]">
+                  {active.title}
+                </h3>
                 <div
                   className="mt-2.5 h-px w-10 bg-gradient-to-r from-accent via-brand to-transparent sm:mt-3 sm:w-12"
                   aria-hidden
@@ -182,10 +168,6 @@ export default function TradingPlatformSection({ data }) {
                   >
                     ← Prev
                   </button>
-                  <span className="font-display text-sm text-brand/35">
-                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                    {String(keyAttributes.length).padStart(2, "0")}
-                  </span>
                   <button
                     type="button"
                     disabled={activeIndex === keyAttributes.length - 1}

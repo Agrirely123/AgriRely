@@ -1,6 +1,6 @@
 export const SITE_NAME = "AgriRely";
-export const SITE_TAGLINE = "Source Fresh – Deliver Fresh";
-export const SITE_EMAIL = "info@agrirely.com";
+export const SITE_TAGLINE = "Quality | Trust | Impact";
+export const SITE_EMAIL = "info@AgriRely.com";
 export const SITE_URL = "https://agrirely.com";
 
 export const IK_BASE = "https://ik.imagekit.io/sj0lcvhqw7/agrirely";

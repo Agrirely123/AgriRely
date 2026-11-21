@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 
-function CapabilityCard({ item, index }) {
+function CapabilityCard({ item }) {
   return (
     <article className="group relative h-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:bg-[linear-gradient(145deg,rgba(127,195,80,0.18)_0%,rgba(79,134,198,0.12)_55%,rgba(255,255,255,0.04)_100%)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.25)] sm:rounded-2xl sm:p-5 lg:p-6">
       <div
@@ -18,20 +18,16 @@ function CapabilityCard({ item, index }) {
       />
 
       <div className="relative flex items-start justify-between gap-3">
-        <p className="font-display text-3xl leading-none tracking-tight text-white/12 transition duration-500 group-hover:text-accent sm:text-4xl">
-          {String(index + 1).padStart(2, "0")}
-        </p>
+        <h3 className="font-display text-base tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
+          {item.title}
+        </h3>
         <span
-          className="mt-1 text-sm text-white/20 transition duration-500 group-hover:translate-x-0.5 group-hover:text-accent-soft"
+          className="mt-1 shrink-0 text-sm text-white/20 transition duration-500 group-hover:translate-x-0.5 group-hover:text-accent-soft"
           aria-hidden
         >
           →
         </span>
       </div>
-
-      <h3 className="relative mt-3 font-display text-base tracking-tight transition duration-500 group-hover:text-accent-soft sm:mt-4 sm:text-xl">
-        {item.title}
-      </h3>
       <div
         className="relative mt-2 h-px w-8 origin-left bg-white/25 transition-all duration-500 group-hover:w-14 group-hover:bg-accent sm:mt-2.5"
         aria-hidden
@@ -60,9 +56,9 @@ export default function CapabilitiesSwiper({ capabilities }) {
         }}
         className="pb-9"
       >
-        {capabilities.map((item, index) => (
+        {capabilities.map((item) => (
           <SwiperSlide key={item.title} className="!h-auto">
-            <CapabilityCard item={item} index={index} />
+            <CapabilityCard item={item} />
           </SwiperSlide>
         ))}
       </Swiper>
