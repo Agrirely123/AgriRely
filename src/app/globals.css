@@ -83,6 +83,17 @@
   }
 }
 
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.85rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -93,6 +104,56 @@
 
 .animate-ken-burns {
   animation: ken-burns 18s ease-out forwards;
+}
+
+@keyframes philosophy-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes philosophy-trade-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes philosophy-trade-arc {
+  0%,
+  100% {
+    stroke-opacity: 0.35;
+  }
+  50% {
+    stroke-opacity: 0.95;
+  }
+}
+
+.philosophy-ken-burns {
+  animation: philosophy-ken-burns 4s ease-out forwards;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.philosophy-ken-burns-paused {
+  animation-play-state: paused;
+}
+
+.philosophy-trade-pulse {
+  animation: philosophy-trade-pulse 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+.philosophy-trade-arc {
+  animation: philosophy-trade-arc 4.5s ease-in-out infinite;
 }
 
 .animate-draw-line {

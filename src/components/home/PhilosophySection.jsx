@@ -1,16 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import PhilosophySupplyChainVisual from "@/components/home/PhilosophySupplyChainVisual";
 import { homeContent } from "@/data/homeContent";
 
 const delays = ["delay-1", "delay-2", "delay-3"];
 
 export default function PhilosophySection({ data }) {
   const content = data ?? homeContent;
-  const { heading, description, description2, image, pillars } =
-    content.philosophy;
+  const { heading, description, description2, pillars } = content.philosophy;
   const promise = content.ourPromise;
-  const imageSrc = image || "/images/home/philosophy.jpg";
   const pillarItems =
     pillars?.length > 0
       ? pillars
@@ -101,23 +99,7 @@ export default function PhilosophySection({ data }) {
             />
           </div>
 
-          <div className="animate-fade-up delay-1 relative aspect-[16/9] w-full overflow-hidden">
-            <Image
-              src={imageSrc}
-              alt="Freshly harvested produce capturing Quality, Trust, Impact"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-center"
-            />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(160deg,rgba(20,35,58,0.12)_0%,transparent_42%,rgba(20,35,58,0.42)_100%)]"
-              aria-hidden
-            />
-            <div
-              className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent-soft via-accent to-transparent"
-              aria-hidden
-            />
-          </div>
+          <PhilosophySupplyChainVisual />
         </div>
 
         <div className="mx-auto mt-6 w-full max-w-7xl sm:mt-8">

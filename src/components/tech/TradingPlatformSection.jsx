@@ -61,13 +61,13 @@ export default function TradingPlatformSection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
                 src={imageSrc}
                 alt="Using a digital platform to access agri commodity markets from the field"
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-center"
               />
               <div
                 className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"

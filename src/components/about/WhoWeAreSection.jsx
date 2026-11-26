@@ -1,11 +1,9 @@
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import WhoWeAreEditorialImage from "@/components/about/WhoWeAreEditorialImage";
 import { aboutContent } from "@/data/aboutContent";
-import { ABOUT_IMAGE } from "@/lib/constants";
 
 export default function WhoWeAreSection({ data }) {
   const { hero, intro } = data ?? aboutContent;
-  const imageSrc = intro?.image || ABOUT_IMAGE;
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -20,8 +18,8 @@ export default function WhoWeAreSection({ data }) {
       />
 
       <div className="relative px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-        <div className="mx-auto w-full max-w-7xl">
-          <div className="animate-fade-up max-w-4xl">
+        <div className="mx-auto grid w-full max-w-7xl items-start gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-10 xl:gap-12">
+          <div className="animate-fade-up min-w-0 max-w-xl lg:max-w-none">
             <h1 className="font-display text-[clamp(2rem,6.5vw,3.5rem)] leading-[0.92] tracking-tight text-brand-deep">
               {hero.heading}
             </h1>
@@ -29,7 +27,7 @@ export default function WhoWeAreSection({ data }) {
               className="animate-draw-line mt-3 h-[3px] w-14 bg-gradient-to-r from-accent via-accent-soft to-brand/40 sm:mt-3.5 sm:w-16"
               aria-hidden
             />
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:mt-3.5 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:mt-3.5 sm:text-base">
               {hero.description.split("Women-Owned").map((part, index, parts) => (
                 <span key={index}>
                   {part}
@@ -39,10 +37,8 @@ export default function WhoWeAreSection({ data }) {
                 </span>
               ))}
             </p>
-          </div>
 
-          <div className="mt-5 grid items-center gap-5 sm:mt-6 sm:gap-6 lg:mt-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-            <div className="animate-fade-up delay-1 max-w-2xl">
+            <div className="mt-4 sm:mt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
                 Who We Are
               </p>
@@ -57,25 +53,10 @@ export default function WhoWeAreSection({ data }) {
                 className="mt-2.5 text-sm leading-relaxed text-foreground/80 sm:text-base"
               />
             </div>
+          </div>
 
-            <div className="animate-fade-up delay-2 relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-              <Image
-                src={imageSrc}
-                alt="Fresh crops prepared for global agricultural trade"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
-            </div>
+          <div className="relative w-full min-w-0 lg:sticky lg:top-24">
+            <WhoWeAreEditorialImage />
           </div>
         </div>
       </div>

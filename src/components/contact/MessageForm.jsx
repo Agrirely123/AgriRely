@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import FormSuccessPopup from "@/components/ui/FormSuccessPopup";
 import { submitInquiry } from "@/lib/submitInquiry";
 
 const initialState = {
@@ -36,51 +37,54 @@ export default function MessageForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
-      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+    <>
+      <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <Field
+            label="Name"
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            required
+            autoComplete="name"
+          />
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            autoComplete="email"
+          />
+        </div>
         <Field
-          label="Name"
-          name="name"
-          value={form.name}
+          label="Message"
+          name="message"
+          value={form.message}
           onChange={handleChange}
           required
-          autoComplete="name"
+          as="textarea"
+          rows={5}
         />
-        <Field
-          label="Email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          autoComplete="email"
-        />
-      </div>
-      <Field
-        label="Message"
-        name="message"
-        value={form.message}
-        onChange={handleChange}
-        required
-        as="textarea"
-        rows={5}
+        {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
+        <div className="pt-1">
+          <Button
+            type="submit"
+            disabled={status === "loading"}
+            className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
+          >
+            {status === "loading" ? "Sending..." : "Send Message"}
+          </Button>
+        </div>
+      </form>
+      <FormSuccessPopup
+        open={status === "success"}
+        onClose={() => setStatus("idle")}
+        title="Message sent"
+        message="Your message has been sent. We'll get back to you soon."
       />
-      {status === "success" ? (
-        <p className="text-sm font-medium text-brand">
-          Message sent. We&apos;ll get back to you soon.
-        </p>
-      ) : null}
-      {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
-      <div className="pt-1">
-        <Button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
-        >
-          {status === "loading" ? "Sending..." : "Send Message"}
-        </Button>
-      </div>
-    </form>
+    </>
   );
 }
 

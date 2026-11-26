@@ -1,13 +1,16 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import StorageDistributionVisual from "@/components/trading/StorageDistributionVisual";
 import { tradingContent } from "@/data/tradingContent";
 
 export default function StorageDistributionSection({ data }) {
   const { heading, storage, distribution, image } =
     data ?? tradingContent.storageDistribution;
   const imageSrc = image || "/images/trading/storage-distribution.jpg";
-
   const blocks = [storage, distribution];
+  const [focus, setFocus] = useState(null);
 
   return (
     <section className="relative overflow-hidden bg-surface">
@@ -26,8 +29,8 @@ export default function StorageDistributionSection({ data }) {
 
       <div className="relative px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
         <div className="mx-auto w-full max-w-7xl">
-          <div className="animate-fade-up grid items-center gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-            <div className="max-w-2xl">
+          <div className="grid items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+            <div className="animate-fade-up min-w-0 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                 Logistics
               </p>
@@ -40,61 +43,69 @@ export default function StorageDistributionSection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-              <Image
-                src={imageSrc}
-                alt="Agricultural warehouse, silos, and trucks ready for storage and distribution"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
+            <div className="relative w-full min-w-0">
+              <StorageDistributionVisual imageSrc={imageSrc} focus={focus} />
             </div>
           </div>
 
           <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:mt-12 lg:grid-cols-2 lg:gap-6">
-            {blocks.map((block, index) => (
-              <article
-                key={block.title}
-                className={`animate-fade-up group relative overflow-hidden rounded-xl border border-line bg-background/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_rgba(26,63,115,0.08)] sm:rounded-2xl sm:p-6 lg:p-7 ${
-                  index === 0 ? "delay-1" : "delay-2"
-                }`}
-              >
-                <div
-                  className="absolute inset-y-0 left-0 w-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 group-hover:w-[3px]"
-                  aria-hidden
-                />
-                <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/0 blur-2xl transition duration-500 group-hover:bg-accent/20"
-                  aria-hidden
-                />
+            {blocks.map((block, index) => {
+              const key = index === 0 ? "storage" : "distribution";
+              const isActive = focus === key;
 
-                <h3 className="relative font-display text-xl tracking-tight text-brand-deep sm:text-2xl">
-                  {block.title}
-                </h3>
-                <div
-                  className="relative mt-2.5 h-px w-8 origin-left bg-brand/20 transition-all duration-500 group-hover:w-14 group-hover:bg-accent"
-                  aria-hidden
-                />
-                <ReadMoreText
-                  text={block.description}
-                  wordLimit={22}
-                  className="relative mt-3 text-sm leading-relaxed text-muted sm:text-base"
-                />
-                <ReadMoreText
-                  text={block.description2}
-                  wordLimit={18}
-                  className="relative mt-2.5 text-sm leading-relaxed text-foreground/80 sm:text-base"
-                />
-              </article>
-            ))}
+              return (
+                <article
+                  key={block.title}
+                  onMouseEnter={() => setFocus(key)}
+                  onMouseLeave={() => setFocus(null)}
+                  onFocus={() => setFocus(key)}
+                  onBlur={() => setFocus(null)}
+                  tabIndex={0}
+                  className={`animate-fade-up group relative overflow-hidden rounded-xl border bg-background/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_rgba(26,63,115,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:rounded-2xl sm:p-6 lg:p-7 ${
+                    index === 0 ? "delay-1" : "delay-2"
+                  } ${
+                    isActive
+                      ? "border-brand/30 shadow-[0_18px_40px_rgba(26,63,115,0.08)]"
+                      : "border-line"
+                  }`}
+                >
+                  <div
+                    className={`absolute inset-y-0 left-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 ${
+                      isActive ? "w-[3px]" : "w-0 group-hover:w-[3px]"
+                    }`}
+                    aria-hidden
+                  />
+                  <div
+                    className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition duration-500 ${
+                      isActive
+                        ? "bg-accent/20"
+                        : "bg-accent/0 group-hover:bg-accent/20"
+                    }`}
+                    aria-hidden
+                  />
+
+                  <h3 className="relative font-display text-xl tracking-tight text-brand-deep sm:text-2xl">
+                    {block.title}
+                  </h3>
+                  <div
+                    className={`relative mt-2.5 h-px origin-left bg-brand/20 transition-all duration-500 group-hover:w-14 group-hover:bg-accent ${
+                      isActive ? "w-14 bg-accent" : "w-8"
+                    }`}
+                    aria-hidden
+                  />
+                  <ReadMoreText
+                    text={block.description}
+                    wordLimit={22}
+                    className="relative mt-3 text-sm leading-relaxed text-muted sm:text-base"
+                  />
+                  <ReadMoreText
+                    text={block.description2}
+                    wordLimit={18}
+                    className="relative mt-2.5 text-sm leading-relaxed text-foreground/80 sm:text-base"
+                  />
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

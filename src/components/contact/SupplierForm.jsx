@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import FormSuccessPopup from "@/components/ui/FormSuccessPopup";
 import { submitInquiry } from "@/lib/submitInquiry";
 
 const initialState = {
@@ -39,86 +40,89 @@ export default function SupplierForm({ note }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
-      {note ? (
-        <p className="text-sm leading-relaxed text-muted">{note}</p>
-      ) : null}
+    <>
+      <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
+        {note ? (
+          <p className="text-sm leading-relaxed text-muted">{note}</p>
+        ) : null}
 
-      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-        <Field
-          label="Company Name"
-          name="company"
-          value={form.company}
-          onChange={handleChange}
-          required
-          autoComplete="organization"
-        />
-        <Field
-          label="Contact Name"
-          name="contactName"
-          value={form.contactName}
-          onChange={handleChange}
-          required
-          autoComplete="name"
-        />
-      </div>
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <Field
+            label="Company Name"
+            name="company"
+            value={form.company}
+            onChange={handleChange}
+            required
+            autoComplete="organization"
+          />
+          <Field
+            label="Contact Name"
+            name="contactName"
+            value={form.contactName}
+            onChange={handleChange}
+            required
+            autoComplete="name"
+          />
+        </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-        <Field
-          label="Email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          autoComplete="email"
-        />
-        <Field
-          label="Location"
-          name="location"
-          value={form.location}
-          onChange={handleChange}
-          required
-          placeholder="City / Country"
-        />
-      </div>
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            autoComplete="email"
+          />
+          <Field
+            label="Location"
+            name="location"
+            value={form.location}
+            onChange={handleChange}
+            required
+            placeholder="City / Country"
+          />
+        </div>
 
-      <Field
-        label="Products / Commodities"
-        name="products"
-        value={form.products}
-        onChange={handleChange}
-        required
-        placeholder="What do you supply?"
+        <Field
+          label="Products / Commodities"
+          name="products"
+          value={form.products}
+          onChange={handleChange}
+          required
+          placeholder="What do you supply?"
+        />
+
+        <Field
+          label="Partnership Details"
+          name="message"
+          value={form.message}
+          onChange={handleChange}
+          as="textarea"
+          rows={4}
+          placeholder="Capacity, certifications, or how you'd like to partner"
+        />
+
+        {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
+
+        <div className="pt-1">
+          <Button
+            type="submit"
+            disabled={status === "loading"}
+            className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
+          >
+            {status === "loading" ? "Submitting..." : "Submit Inquiry"}
+          </Button>
+        </div>
+      </form>
+      <FormSuccessPopup
+        open={status === "success"}
+        onClose={() => setStatus("idle")}
+        title="Inquiry submitted"
+        message="Your inquiry has been sent. We'll review and get in touch."
       />
-
-      <Field
-        label="Partnership Details"
-        name="message"
-        value={form.message}
-        onChange={handleChange}
-        as="textarea"
-        rows={4}
-        placeholder="Capacity, certifications, or how you'd like to partner"
-      />
-
-      {status === "success" ? (
-        <p className="text-sm font-medium text-brand">
-          Inquiry submitted. We&apos;ll review and get in touch.
-        </p>
-      ) : null}
-      {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
-
-      <div className="pt-1">
-        <Button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
-        >
-          {status === "loading" ? "Submitting..." : "Submit Inquiry"}
-        </Button>
-      </div>
-    </form>
+    </>
   );
 }
 

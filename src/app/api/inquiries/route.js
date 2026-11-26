@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { sendInquiryEmail } from "@/lib/sendInquiryEmail";
 import { createInquiry, listInquiries } from "@/services/inquiry.service";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,13 @@ export async function POST(request) {
       type: body.type,
       payload: body.payload,
     });
+
+    // Notify admin after DB save; never fail the form if email fails
+    await sendInquiryEmail({
+      type: body.type,
+      payload: body.payload,
+    });
+
     return NextResponse.json({ success: true, data }, { status: 201 });
   } catch (error) {
     return NextResponse.json(

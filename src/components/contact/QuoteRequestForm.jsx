@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import FormSuccessPopup from "@/components/ui/FormSuccessPopup";
 import { submitInquiry } from "@/lib/submitInquiry";
 
 const initialState = {
@@ -39,85 +40,88 @@ export default function QuoteRequestForm({ note }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
-      {note ? (
-        <p className="text-sm leading-relaxed text-muted">{note}</p>
-      ) : null}
+    <>
+      <form onSubmit={handleSubmit} className="grid gap-5 sm:gap-6">
+        {note ? (
+          <p className="text-sm leading-relaxed text-muted">{note}</p>
+        ) : null}
 
-      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-        <Field
-          label="Name"
-          name="name"
-          value={form.name}
-          onChange={handleChange}
-          required
-          autoComplete="name"
-        />
-        <Field
-          label="Email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          autoComplete="email"
-        />
-      </div>
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <Field
+            label="Name"
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            required
+            autoComplete="name"
+          />
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            autoComplete="email"
+          />
+        </div>
 
-      <div className="grid gap-5 sm:grid-cols-3 sm:gap-6">
-        <Field
-          label="Commodity"
-          name="commodity"
-          value={form.commodity}
-          onChange={handleChange}
-          required
-          placeholder="e.g. Wheat, Rice"
-        />
-        <Field
-          label="Quantity"
-          name="quantity"
-          value={form.quantity}
-          onChange={handleChange}
-          required
-          placeholder="e.g. 500 MT"
-        />
-        <Field
-          label="Destination"
-          name="destination"
-          value={form.destination}
-          onChange={handleChange}
-          required
-          placeholder="Port / Country"
-        />
-      </div>
+        <div className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+          <Field
+            label="Commodity"
+            name="commodity"
+            value={form.commodity}
+            onChange={handleChange}
+            required
+            placeholder="e.g. Wheat, Rice"
+          />
+          <Field
+            label="Quantity"
+            name="quantity"
+            value={form.quantity}
+            onChange={handleChange}
+            required
+            placeholder="e.g. 500 MT"
+          />
+          <Field
+            label="Destination"
+            name="destination"
+            value={form.destination}
+            onChange={handleChange}
+            required
+            placeholder="Port / Country"
+          />
+        </div>
 
-      <Field
-        label="Additional Details"
-        name="details"
-        value={form.details}
-        onChange={handleChange}
-        as="textarea"
-        rows={4}
-        placeholder="Specs, timeline, packaging, or other requirements"
+        <Field
+          label="Additional Details"
+          name="details"
+          value={form.details}
+          onChange={handleChange}
+          as="textarea"
+          rows={4}
+          placeholder="Specs, timeline, packaging, or other requirements"
+        />
+
+        {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
+
+        <div className="pt-1">
+          <Button
+            type="submit"
+            disabled={status === "loading"}
+            className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
+          >
+            {status === "loading" ? "Submitting..." : "Request Quote"}
+          </Button>
+        </div>
+      </form>
+      <FormSuccessPopup
+        open={status === "success"}
+        onClose={() => setStatus("idle")}
+        title="Quote request sent"
+        message="Your quote request has been submitted. Our team will follow up shortly."
       />
-
-      {status === "success" ? (
-        <p className="text-sm font-medium text-brand">
-          Quote request submitted. Our team will follow up shortly.
-        </p>
-      ) : null}
-      {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
-
-      <div className="pt-1">
-        <Button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full !bg-accent !px-6 !py-3.5 !text-brand-deep !shadow-[0_12px_28px_rgba(127,195,80,0.28)] hover:!bg-accent-soft disabled:opacity-60 sm:w-auto"
-        >
-          {status === "loading" ? "Submitting..." : "Request Quote"}
-        </Button>
-      </div>
-    </form>
+    </>
   );
 }
 
