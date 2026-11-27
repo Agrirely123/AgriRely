@@ -2,6 +2,7 @@ import ReadMoreText from "@/components/ui/ReadMoreText";
 import CapabilitiesSwiper, {
   CapabilityCard,
 } from "@/components/about/CapabilitiesSwiper";
+import WhatWeDoSupplyChainVisual from "@/components/about/WhatWeDoSupplyChainVisual";
 import { aboutContent } from "@/data/aboutContent";
 
 const delays = ["delay-1", "delay-2", "delay-3", "delay-4"];
@@ -26,7 +27,7 @@ export default function WhatWeDoSection({ data }) {
       />
 
       <div className="relative px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-        <div className="mx-auto grid w-full max-w-7xl gap-5 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-5 sm:gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="animate-fade-up max-w-lg">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-soft">
               Capabilities
@@ -46,20 +47,26 @@ export default function WhatWeDoSection({ data }) {
             />
           </div>
 
-          <div className="animate-fade-up delay-1 space-y-3 text-sm leading-relaxed text-white/70 sm:space-y-4 sm:text-base lg:pt-6">
-            <ReadMoreText
-              text={description2}
-              wordLimit={18}
-              tone="light"
-              className="text-sm leading-relaxed text-white/70 sm:text-base"
-            />
-            <ReadMoreText
-              text={description3}
-              wordLimit={18}
-              tone="light"
-              className="text-sm leading-relaxed text-white/70 sm:text-base"
-            />
+          <div className="animate-fade-up delay-1 relative aspect-[16/10] w-full min-h-[13rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[16rem] lg:max-h-[16rem]">
+            <div className="absolute inset-0">
+              <WhatWeDoSupplyChainVisual />
+            </div>
           </div>
+        </div>
+
+        <div className="mx-auto mt-6 w-full max-w-7xl space-y-3 text-sm leading-relaxed text-white/70 sm:mt-8 sm:space-y-4 sm:text-base lg:mt-9">
+          <ReadMoreText
+            text={description2}
+            wordLimit={18}
+            tone="light"
+            className="animate-fade-up delay-1 text-sm leading-relaxed text-white/70 sm:text-base"
+          />
+          <ReadMoreText
+            text={description3}
+            wordLimit={18}
+            tone="light"
+            className="animate-fade-up delay-2 text-sm leading-relaxed text-white/70 sm:text-base"
+          />
         </div>
 
         <div className="mx-auto mt-9 w-full max-w-7xl sm:mt-10 lg:mt-12">

@@ -33,9 +33,9 @@ const PILLS = [
 function PillIcon({ type }) {
   if (type === "pulse") {
     return (
-      <span className="relative mt-0.5 flex h-2.5 w-2.5 shrink-0">
+      <span className="relative mt-0.5 flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-55" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
+        <span className="relative inline-flex h-full w-full rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
       </span>
     );
   }
@@ -45,7 +45,7 @@ function PillIcon({ type }) {
       <svg
         viewBox="0 0 20 20"
         fill="none"
-        className="mt-0.5 h-4 w-4 shrink-0 text-brand"
+        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand sm:h-4 sm:w-4"
         aria-hidden
       >
         <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.3" />
@@ -69,7 +69,7 @@ function PillIcon({ type }) {
     <svg
       viewBox="0 0 20 20"
       fill="none"
-      className="mt-0.5 h-4 w-4 shrink-0 text-brand"
+      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand sm:h-4 sm:w-4"
       aria-hidden
     >
       <path
@@ -83,12 +83,6 @@ function PillIcon({ type }) {
         stroke="currentColor"
         strokeWidth="1.35"
         strokeLinejoin="round"
-      />
-      <path
-        d="M8.2 8.2h.01M10 9.8v2.2"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
       />
       <circle cx="8.2" cy="7.4" r="1.1" fill="currentColor" opacity="0.85" />
     </svg>
@@ -119,9 +113,9 @@ export default function StorageDistributionVisual({
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/90 shadow-xl sm:aspect-[4/3] lg:aspect-[16/10]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/90 shadow-xl sm:aspect-[2.2/1] lg:aspect-[2.4/1] lg:max-h-[17rem]">
         <motion.div
-          className="absolute inset-0"
+          className="absolute inset-0 origin-center"
           animate={imageAnimate}
           transition={imageTransition}
         >
@@ -129,44 +123,45 @@ export default function StorageDistributionVisual({
             src={imageSrc}
             alt="Agricultural warehouse, silos, and trucks ready for storage and distribution"
             fill
-            sizes="(max-width: 1024px) 100vw, 42vw"
+            sizes="(max-width: 1024px) 100vw, 80vw"
             className="object-cover object-center"
+            priority
           />
         </motion.div>
 
         <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.08)_0%,transparent_45%,rgba(26,63,115,0.22)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_48%,rgba(26,63,115,0.28)_100%)]"
           aria-hidden
         />
-      </div>
 
-      {PILLS.map((pill) => (
-        <motion.div
-          key={pill.id}
-          className={`pointer-events-none absolute z-10 max-w-[11.5rem] sm:max-w-[12.75rem] ${pill.position}`}
-          animate={{ y: [0, -6, 0] }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: pill.delay,
-          }}
-        >
-          <div className="rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2 text-slate-800 shadow-md backdrop-blur-md">
-            <div className="flex items-start gap-2.5">
-              <PillIcon type={pill.icon} />
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold leading-snug tracking-tight text-brand-deep sm:text-xs">
-                  {pill.title}
-                </p>
-                <p className="mt-0.5 text-[10px] leading-snug text-slate-500 sm:text-[11px]">
-                  {pill.subtitle}
-                </p>
+        {PILLS.map((pill) => (
+          <motion.div
+            key={pill.id}
+            className={`pointer-events-none absolute z-10 max-w-[10.25rem] sm:max-w-[12rem] ${pill.position}`}
+            animate={{ y: [0, -6, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: pill.delay,
+            }}
+          >
+            <div className="rounded-xl border border-slate-200/80 bg-white/90 px-3 py-1.5 text-slate-800 shadow-md backdrop-blur-md sm:px-3.5 sm:py-2">
+              <div className="flex items-start gap-2 sm:gap-2.5">
+                <PillIcon type={pill.icon} />
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold leading-snug tracking-tight text-brand-deep sm:text-xs">
+                    {pill.title}
+                  </p>
+                  <p className="mt-0.5 text-[9px] leading-snug text-slate-500 sm:text-[11px]">
+                    {pill.subtitle}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </motion.div>
-      ))}
+          </motion.div>
+        ))}
+      </div>
     </motion.div>
   );
 }

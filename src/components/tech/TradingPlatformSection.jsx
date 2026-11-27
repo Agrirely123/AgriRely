@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import TradingPlatformVisual from "@/components/tech/TradingPlatformVisual";
 import { techContent } from "@/data/techContent";
 
 export default function TradingPlatformSection({ data }) {
-  const { heading, description, keyAttributes, closingNote, image } =
+  const { heading, description, keyAttributes, closingNote } =
     data ?? techContent.tradingPlatform;
-  const imageSrc = image || "/images/tech/trading-platform.jpg";
   const [activeIndex, setActiveIndex] = useState(0);
   const active = keyAttributes[activeIndex];
   const tabRefs = useRef([]);
@@ -61,22 +60,10 @@ export default function TradingPlatformSection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
-              <Image
-                src={imageSrc}
-                alt="Using a digital platform to access agri commodity markets from the field"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
+            <div className="relative aspect-[16/10] w-full min-h-[14rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[17.5rem] lg:max-h-[17.5rem]">
+              <div className="absolute inset-0">
+                <TradingPlatformVisual />
+              </div>
             </div>
           </div>
 

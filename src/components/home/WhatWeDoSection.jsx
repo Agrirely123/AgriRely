@@ -1,14 +1,12 @@
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import WhatWeDoSupplyChainVisual from "@/components/about/WhatWeDoSupplyChainVisual";
 import { homeContent } from "@/data/homeContent";
 
 const delays = ["delay-1", "delay-2", "delay-3"];
 
 export default function WhatWeDoSection({ data }) {
   const content = data ?? homeContent;
-  const { heading, description, description2, description3, image } =
-    content.whatWeDo;
-  const imageSrc = image || "/images/home/what-we-do.jpg";
+  const { heading, description, description2, description3 } = content.whatWeDo;
   const {
     heading: modelHeading,
     description: modelDescription,
@@ -51,22 +49,10 @@ export default function WhatWeDoSection({ data }) {
             />
           </div>
 
-          <div className="animate-fade-up delay-1 relative aspect-[16/9] w-full overflow-hidden">
-            <Image
-              src={imageSrc}
-              alt="Agricultural commodities moving through a global supply chain"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-center"
-            />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(160deg,rgba(20,35,58,0.12)_0%,transparent_42%,rgba(20,35,58,0.42)_100%)]"
-              aria-hidden
-            />
-            <div
-              className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-accent-soft to-transparent"
-              aria-hidden
-            />
+          <div className="animate-fade-up delay-1 relative aspect-[16/10] w-full min-h-[13rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[16rem] lg:max-h-[16rem]">
+            <div className="absolute inset-0">
+              <WhatWeDoSupplyChainVisual />
+            </div>
           </div>
         </div>
 

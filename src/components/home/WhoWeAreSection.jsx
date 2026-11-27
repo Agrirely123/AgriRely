@@ -1,12 +1,10 @@
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import WhoWeAreLinkageVisual from "@/components/about/WhoWeAreLinkageVisual";
 import { homeContent } from "@/data/homeContent";
 
 export default function WhoWeAreSection({ data }) {
   const content = data ?? homeContent;
-  const { heading, description, description2, description3, image } =
-    content.whoWeAre;
-  const imageSrc = image || "/images/home/who-we-are.jpg";
+  const { heading, description, description2, description3 } = content.whoWeAre;
 
   return (
     <section className="relative overflow-hidden">
@@ -47,22 +45,8 @@ export default function WhoWeAreSection({ data }) {
             />
           </div>
 
-          <div className="animate-fade-up delay-1 relative aspect-[16/9] w-full overflow-hidden sm:aspect-[16/10]">
-            <Image
-              src={imageSrc}
-              alt="Fresh horticulture produce linking farms to global markets"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover object-center"
-            />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.08)_0%,transparent_40%,rgba(26,63,115,0.35)_100%)]"
-              aria-hidden
-            />
-            <div
-              className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-              aria-hidden
-            />
+          <div className="animate-fade-up delay-1 relative w-full min-w-0">
+            <WhoWeAreLinkageVisual />
           </div>
         </div>
       </div>

@@ -1,13 +1,39 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import GrowerAdvisoryVisual from "@/components/advisory/GrowerAdvisoryVisual";
 import { advisoryContent } from "@/data/advisoryContent";
 
 const delays = ["delay-1", "delay-2", "delay-3", "delay-4"];
+const PILLAR_COUNT = 3;
+const CYCLE_MS = 3500;
 
 export default function FarmersAdvisorySection({ data }) {
-  const { heading, description, services, image } =
+  const { heading, description, services } =
     data ?? advisoryContent.farmersAdvisory;
-  const imageSrc = image || "/images/advisory/farmers.jpg";
+
+  const [activePillar, setActivePillar] = useState(0);
+  const hoveringRef = useRef(false);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (hoveringRef.current) return;
+      setActivePillar((prev) => (prev + 1) % PILLAR_COUNT);
+    }, CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const handleCardEnter = (index) => {
+    if (index >= PILLAR_COUNT) return;
+    hoveringRef.current = true;
+    setActivePillar(index);
+  };
+
+  const handleCardLeave = (index) => {
+    if (index >= PILLAR_COUNT) return;
+    hoveringRef.current = false;
+  };
 
   return (
     <section className="relative overflow-hidden bg-brand-deep text-white">
@@ -46,22 +72,10 @@ export default function FarmersAdvisorySection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
-              <Image
-                src={imageSrc}
-                alt="Agronomist sharing crop and soil guidance with farmers in the field"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-[center_20%]"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(20,35,58,0.12)_0%,transparent_42%,rgba(20,35,58,0.42)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-accent-soft to-transparent"
-                aria-hidden
-              />
+            <div className="relative aspect-[16/10] w-full min-h-[13rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[15.5rem] lg:max-h-[15.5rem]">
+              <div className="absolute inset-0">
+                <GrowerAdvisoryVisual activePillar={activePillar} />
+              </div>
             </div>
           </div>
 
@@ -73,42 +87,82 @@ export default function FarmersAdvisorySection({ data }) {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-              {services.map((item, index) => (
-                <article
-                  key={item.title}
-                  className={`animate-fade-up group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:bg-[linear-gradient(145deg,rgba(127,195,80,0.18)_0%,rgba(79,134,198,0.12)_55%,rgba(255,255,255,0.04)_100%)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.25)] sm:rounded-2xl sm:p-6 ${
-                    delays[index % delays.length] || ""
-                  } ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}
-                >
-                  <div
-                    className="absolute inset-y-0 left-0 w-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 group-hover:w-[3px]"
-                    aria-hidden
-                  />
-                  <div
-                    className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/0 blur-2xl transition duration-500 group-hover:bg-accent/25"
-                    aria-hidden
-                  />
+              {services.map((item, index) => {
+                const isPillar = index < PILLAR_COUNT;
+                const isActive = isPillar && activePillar === index;
 
-                  <div className="relative flex items-start justify-between gap-3">
-                    <h3 className="font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
-                      {item.title}
-                    </h3>
-                    <span
-                      className="mt-1 shrink-0 text-sm text-white/20 transition duration-500 group-hover:translate-x-0.5 group-hover:text-accent-soft"
+                return (
+                  <article
+                    key={item.title}
+                    onMouseEnter={() => handleCardEnter(index)}
+                    onMouseLeave={() => handleCardLeave(index)}
+                    onFocus={() => handleCardEnter(index)}
+                    onBlur={() => handleCardLeave(index)}
+                    tabIndex={isPillar ? 0 : undefined}
+                    className={`animate-fade-up group relative overflow-hidden rounded-xl border bg-white/[0.03] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:bg-[linear-gradient(145deg,rgba(127,195,80,0.18)_0%,rgba(79,134,198,0.12)_55%,rgba(255,255,255,0.04)_100%)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft/40 sm:rounded-2xl sm:p-6 ${
+                      delays[index % delays.length] || ""
+                    } ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} ${
+                      isActive
+                        ? "border-accent/50 shadow-[0_18px_40px_rgba(0,0,0,0.25)]"
+                        : "border-white/10"
+                    }`}
+                  >
+                    <div
+                      className={`absolute inset-y-0 left-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 ${
+                        isActive ? "w-[3px]" : "w-0 group-hover:w-[3px]"
+                      }`}
                       aria-hidden
+                    />
+                    <div
+                      className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition duration-500 ${
+                        isActive
+                          ? "bg-accent/25"
+                          : "bg-accent/0 group-hover:bg-accent/25"
+                      }`}
+                      aria-hidden
+                    />
+
+                    <div className="relative flex items-start justify-between gap-3">
+                      <h3
+                        className={`font-display text-lg tracking-tight transition duration-500 sm:text-xl ${
+                          isActive
+                            ? "text-accent-soft"
+                            : "group-hover:text-accent-soft"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <span
+                        className={`mt-1 shrink-0 text-sm transition duration-500 ${
+                          isActive
+                            ? "translate-x-0.5 text-accent-soft"
+                            : "text-white/20 group-hover:translate-x-0.5 group-hover:text-accent-soft"
+                        }`}
+                        aria-hidden
+                      >
+                        →
+                      </span>
+                    </div>
+                    <div
+                      className={`relative mt-2.5 h-px origin-left transition-all duration-500 ${
+                        isActive
+                          ? "w-14 bg-accent"
+                          : "w-8 bg-white/25 group-hover:w-14 group-hover:bg-accent"
+                      }`}
+                      aria-hidden
+                    />
+                    <p
+                      className={`relative mt-3 text-sm leading-relaxed transition duration-500 ${
+                        isActive
+                          ? "text-white/85"
+                          : "text-white/60 group-hover:text-white/85"
+                      }`}
                     >
-                      →
-                    </span>
-                  </div>
-                  <div
-                    className="relative mt-2.5 h-px w-8 origin-left bg-white/25 transition-all duration-500 group-hover:w-14 group-hover:bg-accent"
-                    aria-hidden
-                  />
-                  <p className="relative mt-3 text-sm leading-relaxed text-white/60 transition duration-500 group-hover:text-white/85">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>

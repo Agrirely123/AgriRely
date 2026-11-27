@@ -1,14 +1,38 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import MarketAdvisoryVisual from "@/components/advisory/MarketAdvisoryVisual";
 import { advisoryContent } from "@/data/advisoryContent";
 
 const delays = ["delay-1", "delay-2", "delay-3", "delay-4"];
+const OFFERING_COUNT = 5;
+const CYCLE_MS = 3000;
 
 export default function TradersBuyersAdvisorySection({ data }) {
   const content = data ?? advisoryContent;
-  const { heading, description, services, image } = content.tradersBuyersAdvisory;
+  const { heading, description, services } = content.tradersBuyersAdvisory;
   const { closingNote } = content;
-  const imageSrc = image || "/images/advisory/traders-buyers.jpg";
+
+  const [activeOffering, setActiveOffering] = useState(0);
+  const hoveringRef = useRef(false);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (hoveringRef.current) return;
+      setActiveOffering((prev) => (prev + 1) % OFFERING_COUNT);
+    }, CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const handleCardEnter = (index) => {
+    hoveringRef.current = true;
+    setActiveOffering(index);
+  };
+
+  const handleCardLeave = () => {
+    hoveringRef.current = false;
+  };
 
   return (
     <section className="relative overflow-hidden bg-surface">
@@ -46,22 +70,10 @@ export default function TradersBuyersAdvisorySection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-              <Image
-                src={imageSrc}
-                alt="Traders and buyers inspecting produce quality for sourcing and procurement"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
+            <div className="relative aspect-[16/10] w-full min-h-[13rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[15.5rem] lg:max-h-[15.5rem]">
+              <div className="absolute inset-0">
+                <MarketAdvisoryVisual activeOffering={activeOffering} />
+              </div>
             </div>
           </div>
 
@@ -73,34 +85,57 @@ export default function TradersBuyersAdvisorySection({ data }) {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-              {services.map((item, index) => (
-                <article
-                  key={item.title}
-                  className={`animate-fade-up group relative overflow-hidden rounded-xl border border-line bg-background/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_rgba(26,63,115,0.08)] sm:rounded-2xl sm:p-6 ${
-                    delays[index % delays.length] || ""
-                  } ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}
-                >
-                  <div
-                    className="absolute inset-y-0 left-0 w-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 group-hover:w-[3px]"
-                    aria-hidden
-                  />
-                  <div
-                    className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/0 blur-2xl transition duration-500 group-hover:bg-accent/20"
-                    aria-hidden
-                  />
+              {services.map((item, index) => {
+                const isActive = activeOffering === index;
 
-                  <h3 className="relative font-display text-lg tracking-tight text-brand-deep sm:text-xl">
-                    {item.title}
-                  </h3>
-                  <div
-                    className="relative mt-2.5 h-px w-8 origin-left bg-brand/20 transition-all duration-500 group-hover:w-14 group-hover:bg-accent"
-                    aria-hidden
-                  />
-                  <p className="relative mt-3 text-sm leading-relaxed text-muted">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
+                return (
+                  <article
+                    key={item.title}
+                    onMouseEnter={() => handleCardEnter(index)}
+                    onMouseLeave={handleCardLeave}
+                    onFocus={() => handleCardEnter(index)}
+                    onBlur={handleCardLeave}
+                    tabIndex={0}
+                    className={`animate-fade-up group relative overflow-hidden rounded-xl border bg-background/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_rgba(26,63,115,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 sm:rounded-2xl sm:p-6 ${
+                      delays[index % delays.length] || ""
+                    } ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""} ${
+                      isActive
+                        ? "border-brand/30 shadow-[0_18px_40px_rgba(26,63,115,0.08)]"
+                        : "border-line"
+                    }`}
+                  >
+                    <div
+                      className={`absolute inset-y-0 left-0 bg-gradient-to-b from-accent via-accent-soft to-brand transition-all duration-500 ${
+                        isActive ? "w-[3px]" : "w-0 group-hover:w-[3px]"
+                      }`}
+                      aria-hidden
+                    />
+                    <div
+                      className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition duration-500 ${
+                        isActive
+                          ? "bg-accent/20"
+                          : "bg-accent/0 group-hover:bg-accent/20"
+                      }`}
+                      aria-hidden
+                    />
+
+                    <h3 className="relative font-display text-lg tracking-tight text-brand-deep sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <div
+                      className={`relative mt-2.5 h-px origin-left transition-all duration-500 ${
+                        isActive
+                          ? "w-14 bg-accent"
+                          : "w-8 bg-brand/20 group-hover:w-14 group-hover:bg-accent"
+                      }`}
+                      aria-hidden
+                    />
+                    <p className="relative mt-3 text-sm leading-relaxed text-muted">
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import AgriTechTelemetryVisual from "@/components/tech/AgriTechTelemetryVisual";
 import { techContent } from "@/data/techContent";
 
 const techSignals = ["AI & Sensors", "Drones", "Automation", "Data-driven"];
@@ -7,7 +7,6 @@ const techSignals = ["AI & Sensors", "Drones", "Automation", "Data-driven"];
 export default function OverviewSection({ data }) {
   const content = data ?? techContent;
   const { hero, overview } = content;
-  const imageSrc = overview?.image || "/images/tech/overview.jpg";
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -23,43 +22,23 @@ export default function OverviewSection({ data }) {
 
       <div className="relative px-5 py-6 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
         <div className="mx-auto w-full max-w-7xl">
-          <div className="animate-fade-up max-w-4xl">
-            <h1 className="font-display text-[clamp(1.85rem,8vw,3.5rem)] leading-[0.95] tracking-tight text-brand-deep sm:leading-[0.92]">
-              {hero.heading}
-            </h1>
-            <div
-              className="animate-draw-line mt-2.5 h-[3px] w-12 bg-gradient-to-r from-accent via-accent-soft to-brand/40 sm:mt-3.5 sm:w-16"
-              aria-hidden
-            />
-            <ReadMoreText
-              text={hero.description}
-              wordLimit={18}
-              className="mt-2.5 max-w-3xl text-[13px] leading-relaxed text-muted sm:mt-3.5 sm:text-base"
-            />
-          </div>
-
-          <div className="mt-4 grid items-center gap-4 sm:mt-6 sm:gap-6 lg:mt-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-            <div className="animate-fade-up delay-2 order-1 relative aspect-[16/9] w-full overflow-hidden sm:delay-2 lg:order-2">
-              <Image
-                src={imageSrc}
-                alt="Agricultural drone monitoring crops with sensors in the field"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-[center_15%]"
-              />
+          <div className="grid items-start gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+            {/* Left: all existing copy — typography unchanged */}
+            <div className="animate-fade-up min-w-0 max-w-2xl">
+              <h1 className="font-display text-[clamp(1.85rem,8vw,3.5rem)] leading-[0.95] tracking-tight text-brand-deep sm:leading-[0.92]">
+                {hero.heading}
+              </h1>
               <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
+                className="animate-draw-line mt-2.5 h-[3px] w-12 bg-gradient-to-r from-accent via-accent-soft to-brand/40 sm:mt-3.5 sm:w-16"
                 aria-hidden
               />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
+              <ReadMoreText
+                text={hero.description}
+                wordLimit={18}
+                className="mt-2.5 text-[13px] leading-relaxed text-muted sm:mt-3.5 sm:text-base"
               />
-            </div>
 
-            <div className="animate-fade-up delay-1 order-2 max-w-2xl lg:order-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:text-xs sm:tracking-[0.22em]">
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:mt-6 sm:text-xs sm:tracking-[0.22em]">
                 {overview.heading}
               </p>
               <ReadMoreText
@@ -88,6 +67,11 @@ export default function OverviewSection({ data }) {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* Right: dashboard top-aligned with title */}
+            <div className="animate-fade-up delay-1 w-full min-w-0 lg:sticky lg:top-24">
+              <AgriTechTelemetryVisual />
             </div>
           </div>
         </div>

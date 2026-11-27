@@ -1,13 +1,37 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import ProcessingPackagingVisual from "@/components/trading/ProcessingPackagingVisual";
 import { tradingContent } from "@/data/tradingContent";
 
 const delays = ["delay-1", "delay-2", "delay-3"];
+const STAGE_COUNT = 3;
+const CYCLE_MS = 3000;
 
 export default function ProcessingPackagingSection({ data }) {
-  const { heading, description, processingServices, packagingSolutions, image } =
+  const { heading, description, processingServices, packagingSolutions } =
     data ?? tradingContent.processingPackaging;
-  const imageSrc = image || "/images/trading/processing-packaging.jpg";
+
+  const [activeStage, setActiveStage] = useState(0);
+  const hoveringRef = useRef(false);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (hoveringRef.current) return;
+      setActiveStage((prev) => (prev + 1) % STAGE_COUNT);
+    }, CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const handleCardEnter = (index) => {
+    hoveringRef.current = true;
+    setActiveStage(index);
+  };
+
+  const handleCardLeave = () => {
+    hoveringRef.current = false;
+  };
 
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(120deg,#14233a_0%,#1a3f73_38%,#4f86c6_72%,#7fc350_100%)] text-white">
@@ -46,22 +70,10 @@ export default function ProcessingPackagingSection({ data }) {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-              <Image
-                src={imageSrc}
-                alt="Fresh produce sorted, packed, and prepared for market"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(20,35,58,0.12)_0%,transparent_42%,rgba(20,35,58,0.42)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent-soft via-accent to-transparent"
-                aria-hidden
-              />
+            <div className="relative aspect-[16/10] w-full min-h-[11.5rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[14.5rem] lg:max-h-[14.5rem]">
+              <div className="absolute inset-0">
+                <ProcessingPackagingVisual activeStage={activeStage} />
+              </div>
             </div>
           </div>
 
@@ -73,29 +85,60 @@ export default function ProcessingPackagingSection({ data }) {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
-              {processingServices.map((item, index) => (
-                <article
-                  key={item.title}
-                  className={`animate-fade-up group relative overflow-hidden rounded-xl border border-white/12 bg-white/[0.06] p-5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent-soft/55 hover:bg-[linear-gradient(155deg,rgba(224,230,102,0.22)_0%,rgba(127,195,80,0.14)_45%,rgba(255,255,255,0.06)_100%)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.22)] sm:rounded-2xl sm:p-6 ${
-                    delays[index] || ""
-                  }`}
-                >
-                  <div
-                    className="absolute inset-y-0 left-0 w-0 bg-gradient-to-b from-accent-soft via-accent to-transparent transition-all duration-500 group-hover:w-[3px]"
-                    aria-hidden
-                  />
-                  <h3 className="relative font-display text-lg tracking-tight transition duration-500 group-hover:text-accent-soft sm:text-xl">
-                    {item.title}
-                  </h3>
-                  <div
-                    className="relative mt-2.5 h-px w-8 origin-left bg-white/25 transition-all duration-500 group-hover:w-14 group-hover:bg-accent-soft"
-                    aria-hidden
-                  />
-                  <p className="relative mt-3 text-sm leading-relaxed text-white/65 transition duration-500 group-hover:text-white/90">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
+              {processingServices.map((item, index) => {
+                const isActive = activeStage === index;
+
+                return (
+                  <article
+                    key={item.title}
+                    onMouseEnter={() => handleCardEnter(index)}
+                    onMouseLeave={handleCardLeave}
+                    onFocus={() => handleCardEnter(index)}
+                    onBlur={handleCardLeave}
+                    tabIndex={0}
+                    className={`animate-fade-up group relative overflow-hidden rounded-xl border bg-white/[0.06] p-5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent-soft/55 hover:bg-[linear-gradient(155deg,rgba(224,230,102,0.22)_0%,rgba(127,195,80,0.14)_45%,rgba(255,255,255,0.06)_100%)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft/40 sm:rounded-2xl sm:p-6 ${
+                      delays[index] || ""
+                    } ${
+                      isActive
+                        ? "border-accent-soft/55 shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
+                        : "border-white/12"
+                    }`}
+                  >
+                    <div
+                      className={`absolute inset-y-0 left-0 bg-gradient-to-b from-accent-soft via-accent to-transparent transition-all duration-500 ${
+                        isActive ? "w-[3px]" : "w-0 group-hover:w-[3px]"
+                      }`}
+                      aria-hidden
+                    />
+                    <h3
+                      className={`relative font-display text-lg tracking-tight transition duration-500 sm:text-xl ${
+                        isActive
+                          ? "text-accent-soft"
+                          : "group-hover:text-accent-soft"
+                      }`}
+                    >
+                      {item.title}
+                    </h3>
+                    <div
+                      className={`relative mt-2.5 h-px origin-left transition-all duration-500 ${
+                        isActive
+                          ? "w-14 bg-accent-soft"
+                          : "w-8 bg-white/25 group-hover:w-14 group-hover:bg-accent-soft"
+                      }`}
+                      aria-hidden
+                    />
+                    <p
+                      className={`relative mt-3 text-sm leading-relaxed transition duration-500 ${
+                        isActive
+                          ? "text-white/90"
+                          : "text-white/65 group-hover:text-white/90"
+                      }`}
+                    >
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

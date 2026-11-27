@@ -29,26 +29,24 @@ export default function StorageDistributionSection({ data }) {
 
       <div className="relative px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
         <div className="mx-auto w-full max-w-7xl">
-          <div className="grid items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-            <div className="animate-fade-up min-w-0 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-                Logistics
-              </p>
-              <h2 className="mt-2.5 font-display text-[1.75rem] leading-[0.95] tracking-tight text-brand-deep sm:text-4xl lg:text-[2.6rem]">
-                {heading}
-              </h2>
-              <div
-                className="animate-draw-line mt-3.5 h-[3px] w-16 bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
-            </div>
-
-            <div className="relative w-full min-w-0">
-              <StorageDistributionVisual imageSrc={imageSrc} focus={focus} />
-            </div>
+          <div className="animate-fade-up max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+              Logistics
+            </p>
+            <h2 className="mt-2.5 font-display text-[1.75rem] leading-[0.95] tracking-tight text-brand-deep sm:text-4xl lg:text-[2.6rem]">
+              {heading}
+            </h2>
+            <div
+              className="animate-draw-line mt-3.5 h-[3px] w-16 bg-gradient-to-r from-accent via-brand to-transparent"
+              aria-hidden
+            />
           </div>
 
-          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:mt-12 lg:grid-cols-2 lg:gap-6">
+          <div className="mt-5 w-full sm:mt-6 lg:mt-7">
+            <StorageDistributionVisual imageSrc={imageSrc} focus={focus} />
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-5 lg:mt-7 lg:grid-cols-2 lg:gap-6">
             {blocks.map((block, index) => {
               const key = index === 0 ? "storage" : "distribution";
               const isActive = focus === key;

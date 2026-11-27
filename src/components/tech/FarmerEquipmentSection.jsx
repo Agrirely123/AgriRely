@@ -1,5 +1,5 @@
-import Image from "next/image";
 import ReadMoreText from "@/components/ui/ReadMoreText";
+import FarmerEquipmentVisual from "@/components/tech/FarmerEquipmentVisual";
 import { techContent } from "@/data/techContent";
 
 const stages = [
@@ -10,9 +10,8 @@ const stages = [
 ];
 
 export default function FarmerEquipmentSection({ data }) {
-  const { heading, description, description2, image } =
+  const { heading, description, description2 } =
     data ?? techContent.farmerEquipment;
-  const imageSrc = image || "/images/tech/equipment.jpg";
 
   return (
     <section className="relative overflow-hidden bg-brand-deep text-white">
@@ -66,22 +65,10 @@ export default function FarmerEquipmentSection({ data }) {
             </ul>
           </div>
 
-          <div className="animate-fade-up delay-1 relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-            <Image
-              src={imageSrc}
-              alt="Modern farm machinery and drone technology in the field"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(160deg,rgba(20,35,58,0.12)_0%,transparent_42%,rgba(20,35,58,0.42)_100%)]"
-              aria-hidden
-            />
-            <div
-              className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-accent-soft to-transparent"
-              aria-hidden
-            />
+          <div className="animate-fade-up delay-1 relative aspect-[16/10] w-full min-h-[13rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[16rem] lg:max-h-[16rem]">
+            <div className="absolute inset-0">
+              <FarmerEquipmentVisual />
+            </div>
           </div>
         </div>
 

@@ -1,11 +1,10 @@
-import Image from "next/image";
+import AdvisoryNetworkVisual from "@/components/advisory/AdvisoryNetworkVisual";
 import { advisoryContent } from "@/data/advisoryContent";
 
 const audienceSignals = ["Farmers", "Traders", "Buyers", "FPOs"];
 
 export default function OverviewSection({ data }) {
   const { hero } = data ?? advisoryContent;
-  const imageSrc = hero?.image || "/images/advisory/hero.jpg";
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -54,23 +53,10 @@ export default function OverviewSection({ data }) {
               </ul>
             </div>
 
-            <div className="animate-fade-up delay-2 relative aspect-[16/9] w-full overflow-hidden lg:max-h-[13.5rem]">
-              <Image
-                src={imageSrc}
-                alt="Agronomist advising a farmer on crop production and market access"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(160deg,rgba(26,63,115,0.1)_0%,transparent_42%,rgba(26,63,115,0.38)_100%)]"
-                aria-hidden
-              />
-              <div
-                className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-accent via-brand to-transparent"
-                aria-hidden
-              />
+            <div className="animate-fade-up delay-2 relative aspect-[16/10] w-full min-h-[13.5rem] overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-auto lg:h-[16.5rem] lg:max-h-[16.5rem]">
+              <div className="absolute inset-0">
+                <AdvisoryNetworkVisual />
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import ReadMoreText from "@/components/ui/ReadMoreText";
-import WhoWeAreEditorialImage from "@/components/about/WhoWeAreEditorialImage";
+import WhoWeAreLinkageVisual from "@/components/about/WhoWeAreLinkageVisual";
 import { aboutContent } from "@/data/aboutContent";
 
 export default function WhoWeAreSection({ data }) {
@@ -56,7 +56,7 @@ export default function WhoWeAreSection({ data }) {
           </div>
 
           <div className="relative w-full min-w-0 lg:sticky lg:top-24">
-            <WhoWeAreEditorialImage />
+            <WhoWeAreLinkageVisual />
           </div>
         </div>
       </div>

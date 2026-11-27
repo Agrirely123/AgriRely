@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Tabs from "@/components/ui/Tabs";
 import MessageForm from "@/components/contact/MessageForm";
 import QuoteRequestForm from "@/components/contact/QuoteRequestForm";
@@ -21,8 +21,20 @@ export default function ContactTabs({ data }) {
   const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
   const ActiveForm = formById[activeTab?.id] ?? MessageForm;
 
+  useEffect(() => {
+    const onContactTab = (event) => {
+      const nextId = event?.detail;
+      if (!nextId) return;
+      if (!tabs.some((tab) => tab.id === nextId)) return;
+      setActiveId(nextId);
+    };
+
+    window.addEventListener("contact-tab", onContactTab);
+    return () => window.removeEventListener("contact-tab", onContactTab);
+  }, [tabs]);
+
   return (
-    <section className="relative overflow-hidden bg-surface">
+    <section id="contact-forms" className="relative scroll-mt-24 overflow-hidden bg-surface">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(180deg,rgba(169,223,249,0.28)_0%,transparent_100%)]"
         aria-hidden
